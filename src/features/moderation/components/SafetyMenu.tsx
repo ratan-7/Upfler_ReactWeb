@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { FaBan, FaFlag } from "react-icons/fa";
-import ActionMenu, { type ActionMenuItem } from "@/shared/components/ActionMenu/ActionMenu";
+import ActionMenu, {
+  type ActionMenuItem,
+} from "@/shared/components/ActionMenu/ActionMenu";
 import ConfirmDialog from "@/shared/components/ConfirmDialog/ConfirmDialog";
 import { useToastStore } from "@/shared/store/toastStore";
 import { getApiError } from "@/core/api/errors";
@@ -27,7 +29,6 @@ function reportTargetFor(
   if (postId) return { kind: "post", postId };
   return { kind: "user", username };
 }
-
 
 function isOnBlockedContent(pathname: string, username: string): boolean {
   const target = username.toLowerCase();
@@ -60,10 +61,14 @@ function SafetyMenu({
       await block(username);
     } catch (err) {
       setBlocking(false);
-      useToastStore.getState().push({ text: getApiError(err, "Could not block user") });
+      useToastStore
+        .getState()
+        .push({ text: getApiError(err, "Could not block user") });
       return;
     }
-    useToastStore.getState().push({ icon: <FaBan size={11} />, text: `Blocked @${username}` });
+    useToastStore
+      .getState()
+      .push({ icon: <FaBan size={11} />, text: `Blocked @${username}` });
     if (leave) navigate("/home", { replace: true });
     else {
       setBlocking(false);
@@ -92,9 +97,12 @@ function SafetyMenu({
 
   return (
     <>
-      <ActionMenu items={items} variant={variant} />
+      <ActionMenu items={items} variant={variant} align="left" />
       {reportTarget && (
-        <ReportDialog target={reportTarget} onClose={() => setReportTarget(null)} />
+        <ReportDialog
+          target={reportTarget}
+          onClose={() => setReportTarget(null)}
+        />
       )}
       {confirmingBlock && (
         <ConfirmDialog

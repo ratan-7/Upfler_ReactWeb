@@ -14,6 +14,7 @@ interface ActionMenuProps {
   label?: string;
   variant?: "plain" | "outline";
   className?: string;
+  align?: "left" | "right";
 }
 
 function ActionMenu({
@@ -21,6 +22,7 @@ function ActionMenu({
   label = "More actions",
   variant = "plain",
   className = "",
+  align = "right",
 }: ActionMenuProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -70,7 +72,7 @@ function ActionMenu({
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-40 mt-1.5 min-w-44 rounded-xl border border-ui-border bg-ui-surface shadow-2xl p-1 flex flex-col gap-0.5"
+          className={`absolute ${align === "left" ? "left-0" : "right-0"} top-full z-40 mt-1.5 min-w-44 rounded-xl border border-ui-border bg-ui-surface shadow-2xl p-1 flex flex-col gap-0.5`}
         >
           {items.map((item) => (
             <button
